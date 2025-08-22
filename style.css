@@ -1,0 +1,154 @@
+/* Reset styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: rgba(255, 192, 203, 0.345);
+    color: #333;
+    line-height: 1.5;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 20px;
+    background-color: pink;
+}
+header h1 {
+    font-size: 2rem;
+    font-family: "Edu NSW ACT Cursive", cursive;
+    margin-bottom: 5px;
+}
+header p {
+    color: #555;
+}
+
+/* Search section */
+#search-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+#ingredient-input {
+    padding: 10px;
+    font-size: 1rem;
+    width: 250px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+#search-btn {
+    padding: 10px 15px;
+    font-size: 1rem;
+    background-color: #ff6b35;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#search-btn:hover {
+    background-color: #e85a2c;
+}
+
+/* Grid container */
+#results-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    transition: all 0.4s ease;
+}
+
+.recipe-card:hover {
+    transform: scale(1.02);
+}
+
+.recipe-card img {
+    width: 100%;
+    height: auto;
+}
+
+.recipe-card h3 {
+    padding: 10px;
+    font-size: 1.1rem;
+}
+
+/* Details section */
+.recipe-details {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    padding: 0 10px;
+    transition: max-height 0.5s ease, opacity 0.5s ease, padding 0.5s ease;
+    background: #fafafa;
+    border-top: 1px solid #eee;
+    text-align: left;
+}
+
+/* Expanded details */
+.recipe-card.expanded .recipe-details {
+    max-height: 2000px; /* big enough for long content */
+    opacity: 1;
+    padding: 10px;
+}
+
+/* Ingredients list styling */
+.recipe-details strong {
+    display: block;
+    margin-top: 10px;
+    color: #ff6b35;
+}
+
+
+.recipe-card a:hover {
+    background: #e85a2c;
+}
+.recipe-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: transform 0.3s ease, width 0.3s ease, max-height 0.5s ease;
+    width: 100%;
+}
+
+.recipe-card:hover {
+    transform: scale(1.02);
+}
+
+
+/* Expanded card takes 80% of screen width and centers */
+.recipe-card.expanded {
+    grid-column: 1 / -1; /* span full row in grid */
+    width: 80%;
+    margin: 0 auto; /* center horizontally */
+}
+
+/* Animate details visibility */
+.recipe-details {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    padding: 0 10px;
+    transition: max-height 0.5s ease, opacity 0.5s ease;
+    background: #fafafa;
+    border-top: 1px solid #eee;
+    text-align: left;
+}
+
+.recipe-card.expanded .recipe-details {
+    max-height: 2000px; /* large enough for content */
+    opacity: 1;
+    padding: 10px;
+}
+
